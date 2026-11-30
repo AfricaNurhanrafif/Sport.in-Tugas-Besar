@@ -2,29 +2,31 @@
 #ifndef PELANGGAN_H
 #define PELANGGAN_H
 
-#include <cstddef>
+#include <string>
+using namespace std;
 
-struct NodeRelasi;
+typedef struct NodeRelasi *addressRelasi;
+typedef struct NodePelanggan *addressPelanggan;
 
 struct Pelanggan {
     int idPelanggan;
-    char nama[100];
-    char nomorTelepon[25];
-    char email[100];
+    string nama;
+    string nomorTelepon;
+    string email;
 };
 
 struct NodePelanggan {
     Pelanggan info;
-    NodeRelasi* firstRelasi;
-    NodePelanggan* next;
+    addressRelasi firstRelasi;
+    addressPelanggan next;
 };
 
 struct ListPelanggan {
-    NodePelanggan* first;
+    addressPelanggan first;
 };
 
 void buatListPelanggan(ListPelanggan &L);
-NodePelanggan* cariPelanggan(ListPelanggan L, int idPelanggan);
+addressPelanggan cariPelanggan(ListPelanggan L, int idPelanggan);
 
 bool tambahPelanggan(ListPelanggan &L, Pelanggan data);
 
