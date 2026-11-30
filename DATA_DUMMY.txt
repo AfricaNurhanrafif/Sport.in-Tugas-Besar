@@ -16,13 +16,3 @@ RESERVASI (tanggal format YYYY-MM-DD)
 5001 | pelanggan 1001 | LPG001 | 2026-12-01 | mulai 09 | durasi 2 jam | Menunggu
 5002 | pelanggan 1002 | LPG002 | 2026-12-01 | mulai 10 | durasi 2 jam | Menunggu
 5003 | pelanggan 1003 | LPG003 | 2026-12-02 | mulai 13 | durasi 1 jam | Menunggu
-
-PEMBAYARAN
-Untuk tes pembayaran, proses reservasi 5002 dengan metode Transfer dan tanggal 2026-11-30.
-ID pembayaran dibuat otomatis oleh fungsi generateIdPembayaran.
-Setelah pembayaran berhasil, status reservasi berubah menjadi Dibayar.
-
-CATATAN
-- Dataset ini tidak menggunakan array; teks di atas hanya daftar input contoh.
-- Jangan memasukkan dua reservasi pada lapangan dan tanggal sama dengan jam yang tumpang tindih.
-- Pastikan tanggal memakai format YYYY-MM-DD agar perbandingan periode riwayat berjalan benar.
