@@ -2,43 +2,46 @@
 #ifndef PEMBAYARAN_H
 #define PEMBAYARAN_H
 
-#include <cstddef>
+#include <string>
+using namespace std;
 #include "reservasi.h"
 
 #define BAYAR_BERHASIL "Berhasil"
-#define BAYAR_GAGAL    "Gagal"
+ #define BAYAR_GAGAL    "Gagal"
+
+typedef struct NodePembayaran *addressPembayaran;
 
 struct Pembayaran {
     int idPembayaran;
     int idReservasi;
-    char tanggalPembayaran[11];
-    char metodePembayaran[30];
+    string tanggalPembayaran;
+    string metodePembayaran;
     double totalPembayaran;
-    char statusPembayaran[20];
+    string statusPembayaran;
 };
 
 struct NodePembayaran {
     Pembayaran info;
-    NodePembayaran* left; //pake typedef address aja yg bintang bintang gini
-    NodePembayaran* right;
+    addressPembayaran left;
+    addressPembayaran right;
 };
 
-void buatBSTPembayaran(NodePembayaran* &root);
-NodePembayaran* cariPembayaran(NodePembayaran* root, int idPembayaran);
+void buatBSTPembayaran(addressPembayaran &root);
+addressPembayaran cariPembayaran(addressPembayaran root, int idPembayaran);
 
-bool insertPembayaran(NodePembayaran* &root, Pembayaran data);
+bool insertPembayaran(addressPembayaran &root, Pembayaran data);
 
-void tampilPembayaranInOrder(NodePembayaran* root);
+void tampilPembayaranInOrder(addressPembayaran root);
 
-int generateIdPembayaran(NodePembayaran* root);
+int generateIdPembayaran(addressPembayaran root);
 
-NodePembayaran* cariPembayaranByReservasi(NodePembayaran* root, int idReservasi);
+addressPembayaran cariPembayaranByReservasi(addressPembayaran root, int idReservasi);
 
-bool prosesPembayaran(ListPelanggan LP, NodePembayaran* &root, int idReservasi,
-                      const char metode[], const char tanggalBayar[]);
+bool prosesPembayaran(ListPelanggan LP, addressPembayaran &root, int idReservasi,
+                      string metode, string tanggalBayar);
 
-double hitungPengeluaranPelanggan(NodePelanggan* pelanggan, NodePembayaran* root);
-NodePelanggan* pelangganPengeluaranTertinggi(ListPelanggan LP, NodePembayaran* root);
-double hitungPendapatanBerhasil(NodePembayaran* root);
+double hitungPengeluaranPelanggan(addressPelanggan pelanggan, addressPembayaran root);
+addressPelanggan pelangganPengeluaranTertinggi(ListPelanggan LP, addressPembayaran root);
+double hitungPendapatanBerhasil(addressPembayaran root);
 
 #endif
