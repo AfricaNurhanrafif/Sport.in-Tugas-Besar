@@ -6,23 +6,18 @@
 #include "pembayaran.h"
 using namespace std;
 
-static void salin(char tujuan[], const char sumber[], int ukuran) { //ganti array nya, gausa pake array
-    strncpy(tujuan, sumber, ukuran - 1);
-    tujuan[ukuran - 1] = '\0';
-}
-
-void buatBSTPembayaran(NodePembayaran* &root) {
+void buatBSTPembayaran(addressPembayaran &root) {
     root = NULL;
 }
 
-NodePembayaran* cariPembayaran(NodePembayaran* root, int idPembayaran) {
+addressPembayaran cariPembayaran(addressPembayaran root, int idPembayaran) {
     if (root == NULL || root->info.idPembayaran == idPembayaran) return root;
     if (idPembayaran < root->info.idPembayaran)
         return cariPembayaran(root->left, idPembayaran);
     return cariPembayaran(root->right, idPembayaran);
 }
 
-bool insertPembayaran(NodePembayaran* &root, Pembayaran data) {
+bool insertPembayaran(addressPembayaran &root, Pembayaran data) {
     if (root == NULL) {
         root = new NodePembayaran;
         root->info = data;
@@ -37,7 +32,7 @@ bool insertPembayaran(NodePembayaran* &root, Pembayaran data) {
     return false;
 }
 
-void tampilPembayaranInOrder(NodePembayaran* root) {
+void tampilPembayaranInOrder(addressPembayaran root) {
     if (root != NULL) {
         tampilPembayaranInOrder(root->left);
         cout << "ID Pembayaran: " << root->info.idPembayaran
@@ -50,7 +45,7 @@ void tampilPembayaranInOrder(NodePembayaran* root) {
     }
 }
 
-int generateIdPembayaran(NodePembayaran* root) {
+int generateIdPembayaran(addressPembayaran root) {
     static bool sudahSeed = false;
     if (!sudahSeed) {
         srand((unsigned) time(NULL));
@@ -63,54 +58,54 @@ int generateIdPembayaran(NodePembayaran* root) {
     return id;
 }
 
-NodePembayaran* cariPembayaranByReservasi(NodePembayaran* root, int idReservasi) {
+addressPembayaran cariPembayaranByReservasi(addressPembayaran root, int idReservasi) {
     if (root == NULL) return NULL;
     if (root->info.idReservasi == idReservasi) return root;
-    NodePembayaran* hasil = cariPembayaranByReservasi(root->left, idReservasi);
+    addressPembayaran hasil = cariPembayaranByReservasi(root->left, idReservasi);
     if (hasil != NULL) return hasil;
     return cariPembayaranByReservasi(root->right, idReservasi);
 }
 
-bool prosesPembayaran(ListPelanggan LP, NodePembayaran* &root, int idReservasi,
-                      const char metode[], const char tanggalBayar[]) {
-    NodePelanggan* pemilik;
-    NodeRelasi* r = cariReservasi(LP, idReservasi, pemilik);
+bool prosesPembayaran(ListPelanggan LP, addressPembayaran &root, int idReservasi,
+                      string metode, string tanggalBayar) {
+    addressPelanggan pemilik;
+    addressRelasi r = cariReservasi(LP, idReservasi, pemilik);
     if (r == NULL) return false;
 
-    if (strcmp(r->info.statusReservasi, RESERVASI_MENUNGGU) != 0) return false;
+    if ((r->info.statusReservasi != RESERVASI_MENUNGGU)) return false;
     if (cariPembayaranByReservasi(root, idReservasi) != NULL) return false;
 
     Pembayaran b;
     b.idPembayaran = generateIdPembayaran(root);
     b.idReservasi = idReservasi;
-    salin(b.tanggalPembayaran, tanggalBayar, sizeof(b.tanggalPembayaran));
-    salin(b.metodePembayaran, metode, sizeof(b.metodePembayaran));
+    b.tanggalPembayaran = tanggalBayar;
+    b.metodePembayaran = metode;
     b.totalPembayaran = hitungTotalReservasi(r);
-    salin(b.statusPembayaran, BAYAR_BERHASIL, sizeof(b.statusPembayaran));
+    b.statusPembayaran = BAYAR_BERHASIL;
 
     if (!insertPembayaran(root, b)) return false;
 
-    strcpy(r->info.statusReservasi, RESERVASI_DIBAYAR);
+    r->info.statusReservasi = RESERVASI_DIBAYAR;
     return true;
 }
 
-double hitungPengeluaranPelanggan(NodePelanggan* pelanggan, NodePembayaran* root) {
+double hitungPengeluaranPelanggan(addressPelanggan pelanggan, addressPembayaran root) {
     if (pelanggan == NULL) return 0;
     double total = 0;
-    NodeRelasi* r = pelanggan->firstRelasi;
+    addressRelasi r = pelanggan->firstRelasi;
     while (r != NULL) {
-        NodePembayaran* b = cariPembayaranByReservasi(root, r->info.idReservasi);
-        if (b != NULL && strcmp(b->info.statusPembayaran, BAYAR_BERHASIL) == 0)
+        addressPembayaran b = cariPembayaranByReservasi(root, r->info.idReservasi);
+        if (b != NULL && (b->info.statusPembayaran == BAYAR_BERHASIL))
             total += b->info.totalPembayaran;
         r = r->next;
     }
     return total;
 }
 
-NodePelanggan* pelangganPengeluaranTertinggi(ListPelanggan LP, NodePembayaran* root) {
-    NodePelanggan* terbaik = NULL;
+addressPelanggan pelangganPengeluaranTertinggi(ListPelanggan LP, addressPembayaran root) {
+    addressPelanggan terbaik = NULL;
     double maks = 0;
-    NodePelanggan* p = LP.first;
+    addressPelanggan p = LP.first;
     while (p != NULL) {
         double total = hitungPengeluaranPelanggan(p, root);
         if (total > maks) {
@@ -122,10 +117,10 @@ NodePelanggan* pelangganPengeluaranTertinggi(ListPelanggan LP, NodePembayaran* r
     return terbaik;
 }
 
-double hitungPendapatanBerhasil(NodePembayaran* root) {
+double hitungPendapatanBerhasil(addressPembayaran root) {
     if (root == NULL) return 0;
     double total = 0;
-    if (strcmp(root->info.statusPembayaran, BAYAR_BERHASIL) == 0)
+    if ((root->info.statusPembayaran == BAYAR_BERHASIL))
         total = root->info.totalPembayaran;
     return total + hitungPendapatanBerhasil(root->left)
                  + hitungPendapatanBerhasil(root->right);
