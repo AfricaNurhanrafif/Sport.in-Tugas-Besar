@@ -1,6 +1,5 @@
 // Africa Nurhanrafif 103012400150
 #include <iostream>
-#include <cstring>
 #include "pelanggan.h"
 #include "reservasi.h"   // NodeRelasi lengkapin dulu buat hapusPelanggan
 using namespace std;
@@ -9,8 +8,8 @@ void buatListPelanggan(ListPelanggan &L) {
     L.first = NULL;
 }
 
-NodePelanggan* cariPelanggan(ListPelanggan L, int idPelanggan) {
-    NodePelanggan* p = L.first;
+addressPelanggan cariPelanggan(ListPelanggan L, int idPelanggan) {
+    addressPelanggan p = L.first;
     while (p != NULL) {
         if (p->info.idPelanggan == idPelanggan) return p;
         p = p->next;
@@ -21,15 +20,15 @@ NodePelanggan* cariPelanggan(ListPelanggan L, int idPelanggan) {
 bool tambahPelanggan(ListPelanggan &L, Pelanggan data) {
     if (cariPelanggan(L, data.idPelanggan) != NULL) return false;
 
-    NodePelanggan* p = new NodePelanggan;
+    addressPelanggan p = new NodePelanggan;
     p->info = data;
-    p->firstRelasi = NULL;   // belum punya reservasi
+    p->firstRelasi = NULL;   // ga punya reservasi
     p->next = NULL;
 
     if (L.first == NULL) {
         L.first = p;
     } else {
-        NodePelanggan* q = L.first;
+        addressPelanggan q = L.first;
         while (q->next != NULL) q = q->next;
         q->next = p;
     }
@@ -37,23 +36,23 @@ bool tambahPelanggan(ListPelanggan &L, Pelanggan data) {
 }
 
 bool ubahPelanggan(ListPelanggan &L, int idPelanggan, Pelanggan dataBaru) {
-    NodePelanggan* p = cariPelanggan(L, idPelanggan);
+    addressPelanggan p = cariPelanggan(L, idPelanggan);
     if (p == NULL) return false;
 
-    strcpy(p->info.nama, dataBaru.nama);
-    strcpy(p->info.nomorTelepon, dataBaru.nomorTelepon);
-    strcpy(p->info.email, dataBaru.email);
+    p->info.nama = dataBaru.nama;
+    p->info.nomorTelepon = dataBaru.nomorTelepon;
+    p->info.email = dataBaru.email;
     return true;
 }
 
 bool hapusPelanggan(ListPelanggan &L, int idPelanggan) {
-    NodePelanggan* prev = NULL;
-    NodePelanggan* p = L.first;
+    addressPelanggan prev = NULL;
+    addressPelanggan p = L.first;
     while (p != NULL) {
         if (p->info.idPelanggan == idPelanggan) {
-            NodeRelasi* r = p->firstRelasi;
+            addressRelasi r = p->firstRelasi;
             while (r != NULL) {
-                NodeRelasi* hapus = r;
+                addressRelasi hapus = r;
                 r = r->next;
                 delete hapus;
             }
@@ -69,7 +68,7 @@ bool hapusPelanggan(ListPelanggan &L, int idPelanggan) {
 }
 
 void tampilPelanggan(ListPelanggan L) {
-    NodePelanggan* p = L.first;
+    addressPelanggan p = L.first;
     while (p != NULL) {
         cout << p->info.idPelanggan << " | " << p->info.nama
              << " | " << p->info.nomorTelepon << " | " << p->info.email << '\n';
