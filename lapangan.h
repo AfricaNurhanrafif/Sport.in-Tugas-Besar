@@ -2,32 +2,35 @@
 #ifndef LAPANGAN_H
 #define LAPANGAN_H
 
-#include <cstddef>
+#include <string>
+using namespace std;
+
+typedef struct NodeLapangan *addressLapangan;
 
 struct Lapangan {
-    char kodeLapangan[20]; //JGN PAKE ARRAY
-    char namaLapangan[100];
-    char jenisOlahraga[50];
+    string kodeLapangan;
+    string namaLapangan;
+    string jenisOlahraga;
     double hargaPerJam;
 };
 
 struct NodeLapangan {
     Lapangan info;
-    NodeLapangan* next;
+    addressLapangan next;
 };
 
 struct ListLapangan {
-    NodeLapangan* first;
+    addressLapangan first;
 };
 
 void buatListLapangan(ListLapangan &L);
-NodeLapangan* cariLapangan(ListLapangan L, const char kodeLapangan[]);
+addressLapangan cariLapangan(ListLapangan L, string kodeLapangan);
 
 bool tambahLapangan(ListLapangan &L, Lapangan data);
 
-bool ubahLapangan(ListLapangan &L, const char kodeLapangan[], Lapangan dataBaru);
+bool ubahLapangan(ListLapangan &L, string kodeLapangan, Lapangan dataBaru);
 
-bool hapusLapangan(ListLapangan &L, const char kodeLapangan[]);
+bool hapusLapangan(ListLapangan &L, string kodeLapangan);
 
 void tampilLapangan(ListLapangan L);
 
