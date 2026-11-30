@@ -2,7 +2,8 @@
 #ifndef RESERVASI_H
 #define RESERVASI_H
 
-#include <cstddef>
+#include <string>
+using namespace std;
 #include "pelanggan.h"
 #include "lapangan.h"
 
@@ -10,42 +11,44 @@
 #define RESERVASI_DIBAYAR    "Dibayar"
 #define RESERVASI_DIBATALKAN "Dibatalkan"
 
+typedef struct NodeRelasi *addressRelasi;
+
 struct Reservasi {
     int idReservasi;
-    char tanggalReservasi[11];
+    string tanggalReservasi;
     int jamMulai;
     int durasiJam;
-    char statusReservasi[20];
+    string statusReservasi;
 };
 
 struct NodeRelasi {
     Reservasi info;
-    NodeLapangan* lapangan;
-    NodeRelasi* next;
+    addressLapangan lapangan;
+    addressRelasi next;
 };
 
 
-bool tambahReservasi(ListPelanggan LP, NodePelanggan* pelanggan,
-                     NodeLapangan* lapangan, Reservasi data);
+bool tambahReservasi(ListPelanggan LP, addressPelanggan pelanggan,
+                     addressLapangan lapangan, Reservasi data);
 
-NodeRelasi* cariReservasi(ListPelanggan LP, int idReservasi, NodePelanggan* &pemilik);
+addressRelasi cariReservasi(ListPelanggan LP, int idReservasi, addressPelanggan &pemilik);
 
-bool ubahStatusReservasi(ListPelanggan LP, int idReservasi, const char statusBaru[]);
+bool ubahStatusReservasi(ListPelanggan LP, int idReservasi, string statusBaru);
 bool hapusReservasi(ListPelanggan LP, int idReservasi);
 
-void tampilReservasiPelanggan(NodePelanggan* pelanggan);
+void tampilReservasiPelanggan(addressPelanggan pelanggan);
 void tampilSemuaReservasi(ListPelanggan LP);
 
-double hitungTotalReservasi(NodeRelasi* r);
-bool lapanganDipakai(ListPelanggan LP, const char kodeLapangan[]);
-bool jadwalBentrok(ListPelanggan LP, const char kodeLapangan[],
-                   const char tanggal[], int jamMulai, int durasiJam);
+double hitungTotalReservasi(addressRelasi r);
+bool lapanganDipakai(ListPelanggan LP, string kodeLapangan);
+bool jadwalBentrok(ListPelanggan LP, string kodeLapangan,
+                   string tanggal, int jamMulai, int durasiJam);
 
-int hitungReservasiLapangan(ListPelanggan LP, const char kodeLapangan[]);
-NodeLapangan* lapanganReservasiTerbanyak(ListPelanggan LP, ListLapangan LL);
-void tampilJadwalTersedia(ListPelanggan LP, NodeLapangan* lapangan,
-                          const char tanggal[], int jamBuka, int jamTutup);
-void tampilRiwayatPelanggan(NodePelanggan* pelanggan,
-                            const char tanggalAwal[], const char tanggalAkhir[]);
+int hitungReservasiLapangan(ListPelanggan LP, string kodeLapangan);
+addressLapangan lapanganReservasiTerbanyak(ListPelanggan LP, ListLapangan LL);
+void tampilJadwalTersedia(ListPelanggan LP, addressLapangan lapangan,
+                          string tanggal, int jamBuka, int jamTutup);
+void tampilRiwayatPelanggan(addressPelanggan pelanggan,
+                            string tanggalAwal, string tanggalAkhir);
 
 #endif
