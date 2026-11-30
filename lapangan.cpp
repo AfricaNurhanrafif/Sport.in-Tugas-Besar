@@ -1,6 +1,5 @@
 // Africa Nurhanrafif 103012400150
 #include <iostream>
-#include <cstring>
 #include "lapangan.h"
 using namespace std;
 
@@ -8,10 +7,10 @@ void buatListLapangan(ListLapangan &L) {
     L.first = NULL;
 }
 
-NodeLapangan* cariLapangan(ListLapangan L, const char kodeLapangan[]) {
-    NodeLapangan* p = L.first;
+addressLapangan cariLapangan(ListLapangan L, string kodeLapangan) {
+    addressLapangan p = L.first;
     while (p != NULL) {
-        if (strcmp(p->info.kodeLapangan, kodeLapangan) == 0) return p;
+        if ((p->info.kodeLapangan == kodeLapangan)) return p;
         p = p->next;
     }
     return NULL;
@@ -20,35 +19,35 @@ NodeLapangan* cariLapangan(ListLapangan L, const char kodeLapangan[]) {
 bool tambahLapangan(ListLapangan &L, Lapangan data) {
     if (cariLapangan(L, data.kodeLapangan) != NULL) return false;
 
-    NodeLapangan* p = new NodeLapangan;
+    addressLapangan p = new NodeLapangan;
     p->info = data;
     p->next = NULL;
 
     if (L.first == NULL) {
         L.first = p;
     } else {
-        NodeLapangan* q = L.first;
+        addressLapangan q = L.first;
         while (q->next != NULL) q = q->next;
         q->next = p;
     }
     return true;
 }
 
-bool ubahLapangan(ListLapangan &L, const char kodeLapangan[], Lapangan dataBaru) {
-    NodeLapangan* p = cariLapangan(L, kodeLapangan);
+bool ubahLapangan(ListLapangan &L, string kodeLapangan, Lapangan dataBaru) {
+    addressLapangan p = cariLapangan(L, kodeLapangan);
     if (p == NULL) return false;
 
-    strcpy(p->info.namaLapangan, dataBaru.namaLapangan);
-    strcpy(p->info.jenisOlahraga, dataBaru.jenisOlahraga);
+    p->info.namaLapangan = dataBaru.namaLapangan;
+    p->info.jenisOlahraga = dataBaru.jenisOlahraga;
     p->info.hargaPerJam = dataBaru.hargaPerJam;
     return true;
 }
 
-bool hapusLapangan(ListLapangan &L, const char kodeLapangan[]) {
-    NodeLapangan* prev = NULL;
-    NodeLapangan* p = L.first;
+bool hapusLapangan(ListLapangan &L, string kodeLapangan) {
+    addressLapangan prev = NULL;
+    addressLapangan p = L.first;
     while (p != NULL) {
-        if (strcmp(p->info.kodeLapangan, kodeLapangan) == 0) {
+        if ((p->info.kodeLapangan == kodeLapangan)) {
             if (prev == NULL) L.first = p->next;
             else prev->next = p->next;
             delete p;
@@ -61,7 +60,7 @@ bool hapusLapangan(ListLapangan &L, const char kodeLapangan[]) {
 }
 
 void tampilLapangan(ListLapangan L) {
-    NodeLapangan* p = L.first;
+    addressLapangan p = L.first;
     while (p != NULL) {
         cout << p->info.kodeLapangan << " | " << p->info.namaLapangan
              << " | " << p->info.jenisOlahraga << " | Rp"
