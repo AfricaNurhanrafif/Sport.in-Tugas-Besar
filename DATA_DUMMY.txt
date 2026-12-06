@@ -1,18 +1,32 @@
 DATA DUMMY SPORT.IN
-====================
 
 LAPANGAN
-LPG001 | Futsal A | Futsal | 150000 per jam
-LPG002 | Badminton A | Badminton | 50000 per jam
-LPG003 | Basket A | Basket | 100000 per jam
-LPG004 | Voli A | Voli | 75000 per jam
+LPG001 | Futsal A | Futsal | Rp150000 per jam
+LPG002 | Badminton A | Badminton | Rp50000 per jam
+LPG003 | Basket A | Basket | Rp100000 per jam
+LPG004 | Voli A | Voli | Rp75000 per jam
 
 PELANGGAN
 1001 | Andi Saputra | 081234567801 | andi@email.test
 1002 | Budi Santoso | 081234567802 | budi@email.test
 1003 | Citra Lestari | 081234567803 | citra@email.test
 
-RESERVASI (tanggal format YYYY-MM-DD)
-5001 | pelanggan 1001 | LPG001 | 2026-12-01 | mulai 09 | durasi 2 jam | Menunggu
-5002 | pelanggan 1002 | LPG002 | 2026-12-01 | mulai 10 | durasi 2 jam | Menunggu
-5003 | pelanggan 1003 | LPG003 | 2026-12-02 | mulai 13 | durasi 1 jam | Menunggu
+RESERVASI (tanggal YYYY-MM-DD)
+5001 | pelanggan 1001 | LPG001 | 2026-12-01 | mulai 09 | durasi 2 jam | Dibayar
+5002 | pelanggan 1002 | LPG002 | 2026-12-01 | mulai 10 | durasi 2 jam | Dibayar
+5003 | pelanggan 1003 | LPG003 | 2026-12-02 | mulai 13 | durasi 1 jam | Dibayar
+5004 | pelanggan 1001 | LPG001 | 2026-12-08 | mulai 12 | durasi 2 jam | Dibayar
+5005 | pelanggan 1002 | LPG001 | 2026-12-08 | mulai 14 | durasi 1 jam | Menunggu
+
+PEMBAYARAN
+Reservasi 5001 | Transfer | Rp300000 | Berhasil
+Reservasi 5002 | QRIS | Rp100000 | Berhasil
+Reservasi 5003 | Tunai | Rp100000 | Berhasil
+Reservasi 5004 | Transfer | Rp300000 | Berhasil
+
+EXPECTED REPORTS DARI DATA DUMMY
+- Pendapatan pembayaran berhasil: Rp800000
+- Pengeluaran Andi Saputra: Rp600000
+- Pengeluaran Budi Santoso: Rp100000
+- Pengeluaran Citra Lestari: Rp100000
+- Lapangan dengan reservasi terbanyak: LPG001 (3 reservasi aktif)
