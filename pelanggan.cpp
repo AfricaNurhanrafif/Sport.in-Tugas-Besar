@@ -1,7 +1,7 @@
 // Africa Nurhanrafif 103012400150
 #include <iostream>
 #include "pelanggan.h"
-#include "reservasi.h"   // NodeRelasi lengkapin dulu buat hapusPelanggan
+#include "reservasi.h"
 using namespace std;
 
 void buatListPelanggan(ListPelanggan &L) {
@@ -22,7 +22,7 @@ bool tambahPelanggan(ListPelanggan &L, Pelanggan data) {
 
     addressPelanggan p = new NodePelanggan;
     p->info = data;
-    p->firstRelasi = NULL;   // ga punya reservasi
+    p->firstRelasi = NULL;
     p->next = NULL;
 
     if (L.first == NULL) {
