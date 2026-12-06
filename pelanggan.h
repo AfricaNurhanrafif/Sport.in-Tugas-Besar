@@ -1,39 +1,37 @@
 // Africa Nurhanrafif 103012400150
-#ifndef PELANGGAN_H
-#define PELANGGAN_H
+#ifndef LAPANGAN_H
+#define LAPANGAN_H
 
 #include <string>
 using namespace std;
 
-typedef struct NodeRelasi *addressRelasi;
-typedef struct NodePelanggan *addressPelanggan;
+typedef struct NodeLapangan *addressLapangan;
 
-struct Pelanggan {
-    int idPelanggan;
-    string nama;
-    string nomorTelepon;
-    string email;
+struct Lapangan {
+    string kodeLapangan;
+    string namaLapangan;
+    string jenisOlahraga;
+    double hargaPerJam;
 };
 
-struct NodePelanggan {
-    Pelanggan info;
-    addressRelasi firstRelasi;
-    addressPelanggan next;
+struct NodeLapangan {
+    Lapangan info;
+    addressLapangan next;
 };
 
-struct ListPelanggan {
-    addressPelanggan first;
+struct ListLapangan {
+    addressLapangan first;
 };
 
-void buatListPelanggan(ListPelanggan &L);
-addressPelanggan cariPelanggan(ListPelanggan L, int idPelanggan);
+void buatListLapangan(ListLapangan &L);
+addressLapangan cariLapangan(ListLapangan L, string kodeLapangan);
 
-bool tambahPelanggan(ListPelanggan &L, Pelanggan data);
+bool tambahLapangan(ListLapangan &L, Lapangan data);
 
-bool ubahPelanggan(ListPelanggan &L, int idPelanggan, Pelanggan dataBaru);
+bool ubahLapangan(ListLapangan &L, string kodeLapangan, Lapangan dataBaru);
 
-bool hapusPelanggan(ListPelanggan &L, int idPelanggan);
+bool hapusLapangan(ListLapangan &L, string kodeLapangan);
 
-void tampilPelanggan(ListPelanggan L);
+void tampilLapangan(ListLapangan L);
 
 #endif
