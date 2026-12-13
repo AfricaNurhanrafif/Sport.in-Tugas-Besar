@@ -1,37 +1,43 @@
 // Africa Nurhanrafif 103012400150
-#ifndef LAPANGAN_H
-#define LAPANGAN_H
+#ifndef PELANGGAN_H
+#define PELANGGAN_H
 
 #include <string>
 using namespace std;
 
-typedef struct NodeLapangan *addressLapangan;
+typedef struct NodePelanggan *addressPelanggan;
+typedef struct NodeRelasi *addressRelasi;
 
-struct Lapangan {
-    string kodeLapangan;
-    string namaLapangan;
-    string jenisOlahraga;
-    double hargaPerJam;
+struct Pelanggan {
+    int idPelanggan;
+    string nama;
+    string nomorTelepon;
+    string email;
 };
 
-struct NodeLapangan {
-    Lapangan info;
-    addressLapangan next;
+struct NodePelanggan {
+    Pelanggan info;
+    addressPelanggan next;
+    addressRelasi firstRelasi;
 };
 
-struct ListLapangan {
-    addressLapangan first;
+struct ListPelanggan {
+    addressPelanggan first;
 };
 
-void buatListLapangan(ListLapangan &L);
-addressLapangan cariLapangan(ListLapangan L, string kodeLapangan);
+void buatListPelanggan(ListPelanggan &L);
+addressPelanggan buatElemenPelanggan(Pelanggan data);
+void insertFirstPelanggan(ListPelanggan &L, addressPelanggan p);
+void insertLastPelanggan(ListPelanggan &L, addressPelanggan p);
+bool insertAfterPelanggan(ListPelanggan &L, int idSebelum, addressPelanggan p);
+addressPelanggan deleteFirstPelanggan(ListPelanggan &L);
+addressPelanggan deleteLastPelanggan(ListPelanggan &L);
+addressPelanggan deleteAfterPelanggan(ListPelanggan &L, int idSebelum);
 
-bool tambahLapangan(ListLapangan &L, Lapangan data);
-
-bool ubahLapangan(ListLapangan &L, string kodeLapangan, Lapangan dataBaru);
-
-bool hapusLapangan(ListLapangan &L, string kodeLapangan);
-
-void tampilLapangan(ListLapangan L);
+addressPelanggan cariPelanggan(ListPelanggan L, int idPelanggan);
+bool tambahPelanggan(ListPelanggan &L, Pelanggan data);
+bool ubahPelanggan(ListPelanggan &L, int idPelanggan, Pelanggan dataBaru);
+bool hapusPelanggan(ListPelanggan &L, int idPelanggan);
+void tampilPelanggan(ListPelanggan L);
 
 #endif
