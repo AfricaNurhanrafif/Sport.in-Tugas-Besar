@@ -3,6 +3,77 @@
 #include "reservasi.h"
 using namespace std;
 
+
+addressRelasi buatElemenReservasi(Reservasi data, addressLapangan lapangan) {
+    addressRelasi r = new NodeRelasi;
+    r->info = data;
+    r->lapangan = lapangan;
+    r->next = NULL;
+    return r;
+}
+
+void insertFirstReservasi(addressPelanggan pelanggan, addressRelasi r) {
+    if (pelanggan == NULL || r == NULL) return;
+    r->next = pelanggan->firstRelasi;
+    pelanggan->firstRelasi = r;
+}
+
+void insertLastReservasi(addressPelanggan pelanggan, addressRelasi r) {
+    if (pelanggan == NULL || r == NULL) return;
+    r->next = NULL;
+    if (pelanggan->firstRelasi == NULL) pelanggan->firstRelasi = r;
+    else {
+        addressRelasi q = pelanggan->firstRelasi;
+        while (q->next != NULL) q = q->next;
+        q->next = r;
+    }
+}
+
+addressRelasi cariReservasiPadaPelanggan(addressPelanggan pelanggan, int idReservasi) {
+    if (pelanggan == NULL) return NULL;
+    addressRelasi r = pelanggan->firstRelasi;
+    while (r != NULL) {
+        if (r->info.idReservasi == idReservasi) return r;
+        r = r->next;
+    }
+    return NULL;
+}
+
+bool insertAfterReservasi(addressPelanggan pelanggan, int idSebelum, addressRelasi r) {
+    addressRelasi q = cariReservasiPadaPelanggan(pelanggan, idSebelum);
+    if (q == NULL || r == NULL) return false;
+    r->next = q->next;
+    q->next = r;
+    return true;
+}
+
+addressRelasi deleteFirstReservasi(addressPelanggan pelanggan) {
+    if (pelanggan == NULL || pelanggan->firstRelasi == NULL) return NULL;
+    addressRelasi r = pelanggan->firstRelasi;
+    pelanggan->firstRelasi = r->next;
+    r->next = NULL;
+    return r;
+}
+
+addressRelasi deleteLastReservasi(addressPelanggan pelanggan) {
+    if (pelanggan == NULL || pelanggan->firstRelasi == NULL) return NULL;
+    if (pelanggan->firstRelasi->next == NULL) return deleteFirstReservasi(pelanggan);
+    addressRelasi q = pelanggan->firstRelasi;
+    while (q->next->next != NULL) q = q->next;
+    addressRelasi r = q->next;
+    q->next = NULL;
+    return r;
+}
+
+addressRelasi deleteAfterReservasi(addressPelanggan pelanggan, int idSebelum) {
+    addressRelasi q = cariReservasiPadaPelanggan(pelanggan, idSebelum);
+    if (q == NULL || q->next == NULL) return NULL;
+    addressRelasi r = q->next;
+    q->next = r->next;
+    r->next = NULL;
+    return r;
+}
+
 addressRelasi cariReservasi(ListPelanggan LP, int idReservasi, addressPelanggan &pemilik) {
     addressPelanggan pl = LP.first;
     while (pl != NULL) {
@@ -32,19 +103,9 @@ bool tambahReservasi(ListPelanggan LP, addressPelanggan pelanggan,
     if (jadwalBentrok(LP, lapangan->info.kodeLapangan, data.tanggalReservasi,
                       data.jamMulai, data.durasiJam)) return false;
 
-    addressRelasi r = new NodeRelasi;
-    r->info = data;
-    r->info.statusReservasi = RESERVASI_MENUNGGU;
-    r->lapangan = lapangan;
-    r->next = NULL;
-
-    if (pelanggan->firstRelasi == NULL) {
-        pelanggan->firstRelasi = r;
-    } else {
-        addressRelasi q = pelanggan->firstRelasi;
-        while (q->next != NULL) q = q->next;
-        q->next = r;
-    }
+    data.statusReservasi = RESERVASI_MENUNGGU;
+    addressRelasi r = buatElemenReservasi(data, lapangan);
+    insertLastReservasi(pelanggan, r);
     return true;
 }
 
