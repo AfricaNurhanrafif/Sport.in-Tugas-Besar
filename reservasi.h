@@ -28,6 +28,15 @@ struct NodeRelasi {
 };
 
 
+addressRelasi buatElemenReservasi(Reservasi data, addressLapangan lapangan);
+void insertFirstReservasi(addressPelanggan pelanggan, addressRelasi r);
+void insertLastReservasi(addressPelanggan pelanggan, addressRelasi r);
+bool insertAfterReservasi(addressPelanggan pelanggan, int idSebelum, addressRelasi r);
+addressRelasi deleteFirstReservasi(addressPelanggan pelanggan);
+addressRelasi deleteLastReservasi(addressPelanggan pelanggan);
+addressRelasi deleteAfterReservasi(addressPelanggan pelanggan, int idSebelum);
+addressRelasi cariReservasiPadaPelanggan(addressPelanggan pelanggan, int idReservasi);
+
 bool tambahReservasi(ListPelanggan LP, addressPelanggan pelanggan,
                      addressLapangan lapangan, Reservasi data);
 
