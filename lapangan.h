@@ -24,6 +24,13 @@ struct ListLapangan {
 };
 
 void buatListLapangan(ListLapangan &L);
+addressLapangan buatElemenLapangan(Lapangan data);
+void insertFirstLapangan(ListLapangan &L, addressLapangan p);
+void insertLastLapangan(ListLapangan &L, addressLapangan p);
+bool insertAfterLapangan(ListLapangan &L, string kodeSebelum, addressLapangan p);
+addressLapangan deleteFirstLapangan(ListLapangan &L);
+addressLapangan deleteLastLapangan(ListLapangan &L);
+addressLapangan deleteAfterLapangan(ListLapangan &L, string kodeSebelum);
 addressLapangan cariLapangan(ListLapangan L, string kodeLapangan);
 
 bool tambahLapangan(ListLapangan &L, Lapangan data);
